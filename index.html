@@ -1,15 +1,18 @@
 <!doctype html>
-<html lang="sr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Noreak Digital — Igre i aplikacije</title>
-<meta name="description" content="Noreak Digital pravi mobilne i web igre: Znalica, Backbeatz, GeoZi i Pool Strike.">
-<meta property="og:title" content="Noreak Digital — Igre i aplikacije">
-<meta property="og:description" content="Mobilne i web igre: Znalica, Backbeatz, GeoZi i Pool Strike.">
+<title>Noreak Digital — Games & Apps</title>
+<meta name="description" content="Noreak Digital builds mobile and web games: Znalica, Backbeatz, GeoZi and Pool Strike.">
+<meta property="og:title" content="Noreak Digital — Games & Apps">
+<meta property="og:description" content="Mobile and web games: Znalica, Backbeatz, GeoZi and Pool Strike.">
 <meta property="og:image" content="https://nenadgt.github.io/assets/znalica-cover.jpg">
 <meta name="theme-color" content="#07080c">
 <link rel="icon" href="assets/znalica-icon.jpg">
+<link rel="alternate" hreflang="en" href="https://nenadgt.github.io/">
+<link rel="alternate" hreflang="sr" href="https://nenadgt.github.io/sr/">
+<link rel="alternate" hreflang="x-default" href="https://nenadgt.github.io/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -50,6 +53,10 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .btn-ghost{border:1px solid var(--line2);background:rgba(255,255,255,.03)}
 .btn-ghost:hover{background:rgba(255,255,255,.07)}
 
+.nav-right{display:flex;align-items:center;gap:10px}
+.lang{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 12px;border-radius:12px;border:1px solid var(--line2);font-size:13px;font-weight:600;color:var(--muted);background:rgba(255,255,255,.03)}
+.lang:hover{color:var(--text);background:rgba(255,255,255,.07)}
+@media (max-width:520px){.nav-right .btn-ghost{display:none}}
 /* hero */
 header.hero{position:relative;padding:120px 0 90px;text-align:center}
 .pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 8px;border:1px solid var(--line2);border-radius:99px;font-size:13px;color:var(--muted);background:rgba(255,255,255,.03)}
@@ -154,50 +161,53 @@ footer a:hover{color:var(--text)}
   <div class="wrap">
     <a href="#" class="logo" aria-label="Noreak Digital"><img src="assets/noreak-logo.png" alt="Noreak Digital"></a>
     <div class="links">
-      <a href="#projekti">Projekti</a>
-      <a href="#o-meni">O meni</a>
-      <a href="#kontakt">Kontakt</a>
+      <a href="#projects">Projects</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
     </div>
-    <a href="#kontakt" class="btn btn-ghost">Saradnja →</a>
+    <div class="nav-right">
+      <a class="lang" href="/sr/" hreflang="sr" title="Srpski">🌐 SR</a>
+      <a href="#contact" class="btn btn-ghost">Work with me →</a>
+    </div>
   </div>
 </nav>
 
 <header class="hero">
   <div class="glow a"></div><div class="glow b"></div>
   <div class="wrap">
-    <span class="pill reveal"><b>Indie studio</b> Mobilne i web igre iz Srbije</span>
-    <h1 class="reveal"><span class="grad">Igre koje se igraju,</span> ne samo instaliraju.</h1>
-    <p class="lead reveal">Noreak Digital pravi kvizove, muzičke izazove i multiplayer igre za Android, iOS i web — od ideje i dizajna do objave u prodavnici.</p>
+    <span class="pill reveal"><b>Indie studio</b> Mobile & web games from Serbia</span>
+    <h1 class="reveal"><span class="grad">Games people play,</span> not just install.</h1>
+    <p class="lead reveal">Noreak Digital makes trivia games, music challenges and multiplayer games for Android, iOS and the web — from first idea and design to store launch.</p>
     <div class="cta reveal">
-      <a href="#projekti" class="btn btn-primary">Pogledaj projekte ↓</a>
+      <a href="#projects" class="btn btn-primary">See the projects ↓</a>
       <a href="mailto:noreak.digital@gmail.com" class="btn btn-ghost">noreak.digital@gmail.com</a>
     </div>
     <div class="stats reveal">
-      <div><strong>4</strong><span>projekta</span></div>
-      <div><strong>3</strong><span>platforme</span></div>
-      <div><strong>2</strong><span>u prodavnicama</span></div>
+      <div><strong>4</strong><span>projects</span></div>
+      <div><strong>3</strong><span>platforms</span></div>
+      <div><strong>2</strong><span>on app stores</span></div>
       <div><strong>KMP</strong><span>Android + iOS</span></div>
     </div>
   </div>
 </header>
 
-<section id="projekti">
+<section id="projects">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div><span class="eyebrow">Portfolio</span><h2>Izabrani projekti</h2></div>
-      <p>Svaka igra je napravljena od nule — gameplay, backend, monetizacija i objava.</p>
+      <div><span class="eyebrow">Portfolio</span><h2>Selected work</h2></div>
+      <p>Every game built from scratch — gameplay, backend, monetization and launch.</p>
     </div>
 
     <div class="grid">
       <!-- Znalica -->
       <article class="card feature reveal">
         <a class="media" href="https://znalica.rs/" target="_blank" rel="noopener">
-          <span class="badge live">Na Google Play i App Store</span>
-          <img src="assets/znalica-cover.jpg" alt="Znalica — kviz igra">
+          <span class="badge live">On Google Play & App Store</span>
+          <img src="assets/znalica-cover.jpg" alt="Znalica — trivia game">
         </a>
         <div class="body">
-          <div class="title"><img src="assets/znalica-icon.jpg" alt=""><div><h3>Znalica</h3><small>Kviz znanja · Android & iOS</small></div></div>
-          <p>Kviz igra na srpskom sa solo režimom, dnevnim izazovima i online PvP duelima. Pitanja po kategorijama, pomoći, rang liste, novčići i statistika igrača.</p>
+          <div class="title"><img src="assets/znalica-icon.jpg" alt=""><div><h3>Znalica</h3><small>Trivia quiz · Android & iOS</small></div></div>
+          <p>A Serbian-language trivia game with solo play, daily challenges and online PvP duels. Category questions, hints, leaderboards, coins and player stats.</p>
           <div class="tags"><span>Kotlin Multiplatform</span><span>Compose</span><span>Firebase</span><span>PvP</span><span>AdMob</span></div>
           <div class="actions">
             <a class="btn btn-primary" href="https://znalica.rs/" target="_blank" rel="noopener">znalica.rs ↗</a>
@@ -210,81 +220,81 @@ footer a:hover{color:var(--text)}
       <!-- Backbeatz -->
       <article class="card reveal">
         <a class="media logo-cover" href="/backbeatz-web/" style="background:radial-gradient(circle at 50% 45%,rgba(168,85,247,.28),transparent 60%),#0b0d14">
-          <span class="badge live">Mobilna aplikacija</span>
+          <span class="badge live">Mobile app</span>
           <img src="assets/backbeatz-icon.png" alt="Backbeatz" style="max-height:62%;border-radius:28px;box-shadow:0 20px 60px -10px rgba(168,85,247,.5)">
         </a>
         <div class="body">
-          <div class="title"><img src="assets/backbeatz-icon.png" alt=""><div><h3>Backbeatz</h3><small>Muzički izazov · Android & iOS</small></div></div>
-          <p>Čuješ frazu unazad, pa je ponoviš tako da se poklopi sa originalom. Bodovanje prati melodiju, uz dnevni izazov, nizove i izvoz videa.</p>
+          <div class="title"><img src="assets/backbeatz-icon.png" alt=""><div><h3>Backbeatz</h3><small>Music challenge · Android & iOS</small></div></div>
+          <p>Hear a phrase played backwards, then say it back so the reverse matches the original. Scoring follows the melody, with daily challenges, streaks and video export.</p>
           <div class="tags"><span>Audio DSP</span><span>Pitch matching</span><span>Compose MP</span><span>Play Billing</span></div>
-          <div class="actions"><a class="btn btn-primary" href="/backbeatz-web/">Saznaj više →</a></div>
+          <div class="actions"><a class="btn btn-primary" href="/backbeatz-web/">Learn more →</a></div>
         </div>
       </article>
 
       <!-- GeoZi -->
       <article class="card reveal">
         <a class="media" href="https://nenadgt.github.io/geozi-explorer/" target="_blank" rel="noopener">
-          <span class="badge live">Igraj u pregledaču</span>
-          <img src="assets/geozi-cover.webp" alt="GeoZi — ilustracija Alpa">
+          <span class="badge live">Play in browser</span>
+          <img src="assets/geozi-cover.webp" alt="GeoZi — illustration of the Alps">
         </a>
         <div class="body">
-          <div class="title"><img src="assets/geozi-icon.webp" alt=""><div><h3>GeoZi</h3><small>Geografske ekspedicije · Web</small></div></div>
-          <p>Od Alpa do Amazona, pitanje po pitanje. Pronađi državu na karti, pogodi reku po tragovima i upiši otkrića u svoj dnevnik.</p>
+          <div class="title"><img src="assets/geozi-icon.webp" alt=""><div><h3>GeoZi</h3><small>Geography expeditions · Web</small></div></div>
+          <p>From the Alps to the Amazon, one question at a time. Find countries on the map, guess rivers from clues and log discoveries in your journal.</p>
           <div class="tags"><span>React</span><span>TypeScript</span><span>Vite</span><span>Capacitor</span></div>
-          <div class="actions"><a class="btn btn-primary" href="https://nenadgt.github.io/geozi-explorer/" target="_blank" rel="noopener">Igraj GeoZi ↗</a></div>
+          <div class="actions"><a class="btn btn-primary" href="https://nenadgt.github.io/geozi-explorer/" target="_blank" rel="noopener">Play GeoZi ↗</a></div>
         </div>
       </article>
 
       <!-- Pool Strike -->
       <article class="card feature reveal">
         <div class="media">
-          <span class="badge soon">Uskoro</span>
-          <img src="assets/poolstrike-cover.jpg" alt="Pool Strike — neonski bilijar salon">
+          <span class="badge soon">Coming soon</span>
+          <img src="assets/poolstrike-cover.jpg" alt="Pool Strike — neon billiards lounge">
         </div>
         <div class="body">
           <img src="assets/poolstrike-logo.png" alt="Pool Strike: 8 Ball PvP" style="max-width:300px;margin:-10px 0 4px -6px">
-          <p>Online 8-ball bilijar sa sopstvenom fizikom stola i multiplayer mečevima u realnom vremenu. Brz, neonski i napravljen za PvP.</p>
-          <div class="tags"><span>Custom fizika</span><span>Cloudflare Workers</span><span>D1</span><span>Online PvP</span></div>
-          <div class="actions"><a class="btn btn-ghost" href="#kontakt">Javi mi kad izađe</a></div>
+          <p>Online 8-ball pool with custom table physics and real-time multiplayer matches. Fast, neon-lit and built for PvP.</p>
+          <div class="tags"><span>Custom physics</span><span>Cloudflare Workers</span><span>D1</span><span>Online PvP</span></div>
+          <div class="actions"><a class="btn btn-ghost" href="#contact">Notify me at launch</a></div>
         </div>
       </article>
     </div>
   </div>
 </section>
 
-<section id="o-meni">
+<section id="about">
   <div class="wrap">
-    <div class="sec-head reveal"><div><span class="eyebrow">O meni</span><h2>Jedan developer, ceo proizvod.</h2></div></div>
+    <div class="sec-head reveal"><div><span class="eyebrow">About</span><h2>One developer, the whole product.</h2></div></div>
     <div class="about">
       <div class="panel reveal">
         <div class="me">
           <div class="avatar"><img src="assets/nenad.jpg" alt="Nenad"></div>
-          <div><h3>Nenad</h3><small>Osnivač · Noreak Digital</small></div>
+          <div><h3>Nenad</h3><small>Founder · Noreak Digital</small></div>
         </div>
-        <p>Iza Noreak Digital stoji Nenad — developer koji pravi igre od prve skice do objave. Pišem zajednički kod za Android i iOS, gradim backend i real-time multiplayer, i brinem o svemu između: dizajnu, analitici, monetizaciji i podršci igračima.</p>
-        <p style="margin-top:14px">Cilj je uvek isti: igra koja je brza, lepa i zbog koje se igrači vraćaju sutra.</p>
+        <p>Noreak Digital is Nenad — a developer who takes games from first sketch to launch. I write shared code for Android and iOS, build backends and real-time multiplayer, and handle everything in between: design, analytics, monetization and player support.</p>
+        <p style="margin-top:14px">The goal is always the same: a game that is fast, polished and worth coming back to tomorrow.</p>
       </div>
       <div class="panel reveal">
-        <h3>Alati</h3>
+        <h3>Toolkit</h3>
         <div class="stack">
           <div>Kotlin Multiplatform<small>Android + iOS</small></div>
-          <div>Compose Multiplatform<small>Zajednički UI</small></div>
+          <div>Compose Multiplatform<small>Shared UI</small></div>
           <div>Firebase<small>Auth, Firestore, Functions</small></div>
           <div>Cloudflare<small>Workers, D1</small></div>
-          <div>React + TypeScript<small>Web igre</small></div>
-          <div>AdMob & Billing<small>Monetizacija</small></div>
+          <div>React + TypeScript<small>Web games</small></div>
+          <div>AdMob & Billing<small>Monetization</small></div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<section id="kontakt">
+<section id="contact">
   <div class="wrap">
     <div class="contact reveal">
-      <span class="eyebrow">Kontakt</span>
-      <h2>Imaš ideju za igru?</h2>
-      <p>Za saradnju, pitanja ili podršku — piši mi.</p>
+      <span class="eyebrow">Contact</span>
+      <h2>Have a game idea?</h2>
+      <p>For collaboration, questions or support — drop me a line.</p>
       <a href="mailto:noreak.digital@gmail.com" class="btn btn-primary" style="padding:15px 26px;font-size:15px">noreak.digital@gmail.com</a>
     </div>
   </div>
@@ -293,7 +303,7 @@ footer a:hover{color:var(--text)}
 <footer>
   <div class="wrap">
     <span>© <span id="y">2026</span> Noreak Digital</span>
-    <span><a href="/backbeatz-web/privacy/">Backbeatz privatnost</a> · <a href="https://znalica.rs/politika-privatnosti.html" target="_blank" rel="noopener">Znalica privatnost</a></span>
+    <span><a href="/backbeatz-web/privacy/">Backbeatz privacy</a> · <a href="https://znalica.rs/privacy-policy.html" target="_blank" rel="noopener">Znalica privacy</a></span>
   </div>
 </footer>
 
