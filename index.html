@@ -39,7 +39,9 @@ h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line
 /* nav */
 nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px) saturate(140%);background:rgba(7,8,12,.66);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
-.logo img{height:26px;width:auto}
+.logo{display:flex;align-items:center}
+.logo img{height:30px;width:auto;filter:brightness(1.55) saturate(1.15) drop-shadow(0 0 14px rgba(47,107,255,.45));transition:filter .25s}
+.logo:hover img{filter:brightness(1.75) saturate(1.2) drop-shadow(0 0 18px rgba(25,211,255,.5))}
 .links{display:flex;gap:28px;font-size:14px;color:var(--muted)}
 .links a:hover{color:var(--text)}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:12px;font-weight:600;font-size:14px;transition:.2s}
@@ -102,6 +104,12 @@ section{padding:100px 0}
 
 /* about */
 .about{display:grid;grid-template-columns:1.1fr 1fr;gap:20px}
+.me{display:flex;align-items:center;gap:18px;margin-bottom:22px}
+.avatar{position:relative;width:96px;height:96px;flex:none;border-radius:50%;padding:3px;background:linear-gradient(135deg,var(--cyan),var(--blue2) 50%,var(--blue))}
+.avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid var(--card)}
+.avatar::after{content:"";position:absolute;right:4px;bottom:6px;width:16px;height:16px;border-radius:50%;background:#4ade80;border:3px solid var(--card)}
+.me h3{margin:0 0 2px}
+.me small{color:var(--dim);font-size:14px}
 .panel{border:1px solid var(--line);border-radius:var(--r);background:var(--card);padding:36px}
 .panel h3{font-size:24px;margin-bottom:14px}
 .panel p{color:var(--muted)}
@@ -124,6 +132,7 @@ footer a:hover{color:var(--text)}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}*{scroll-behavior:auto}}
 
 @media (max-width:900px){
+  .logo img{height:24px}
   .links{display:none}
   .card,.card.feature{grid-column:span 12;flex-direction:column}
   .feature .media{min-height:0;aspect-ratio:16/9;flex:none}
@@ -248,7 +257,10 @@ footer a:hover{color:var(--text)}
     <div class="sec-head reveal"><div><span class="eyebrow">O meni</span><h2>Jedan developer, ceo proizvod.</h2></div></div>
     <div class="about">
       <div class="panel reveal">
-        <h3>Noreak Digital</h3>
+        <div class="me">
+          <div class="avatar"><img src="assets/nenad.jpg" alt="Nenad"></div>
+          <div><h3>Nenad</h3><small>Osnivač · Noreak Digital</small></div>
+        </div>
         <p>Iza Noreak Digital stoji Nenad — developer koji pravi igre od prve skice do objave. Pišem zajednički kod za Android i iOS, gradim backend i real-time multiplayer, i brinem o svemu između: dizajnu, analitici, monetizaciji i podršci igračima.</p>
         <p style="margin-top:14px">Cilj je uvek isti: igra koja je brza, lepa i zbog koje se igrači vraćaju sutra.</p>
       </div>
