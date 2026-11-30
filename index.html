@@ -1,32 +1,295 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="sr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Noreak Digital</title>
-  <meta name="description" content="Noreak Digital makes mobile apps and games.">
-  <style>
-    :root { color-scheme: light dark; }
-    body { font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 720px; margin: 0 auto; padding: 32px 20px; }
-    a { color: #7c5cff; }
-    h2 { margin-top: 2em; font-size: 1.15em; }
-    ul { padding-left: 1.2em; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noreak Digital — Igre i aplikacije</title>
+<meta name="description" content="Noreak Digital pravi mobilne i web igre: Znalica, Backbeatz, GeoZi i Pool Strike.">
+<meta property="og:title" content="Noreak Digital — Igre i aplikacije">
+<meta property="og:description" content="Mobilne i web igre: Znalica, Backbeatz, GeoZi i Pool Strike.">
+<meta property="og:image" content="https://nenadgt.github.io/assets/znalica-cover.jpg">
+<meta name="theme-color" content="#07080c">
+<link rel="icon" href="assets/znalica-icon.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07080c; --bg2:#0c0e14; --card:#10131b; --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.14);
+  --text:#eef1f7; --muted:#9aa3b5; --dim:#6b7385;
+  --blue:#1a4fe0; --blue2:#2f6bff; --cyan:#19d3ff;
+  --r:20px; --maxw:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}html.noanim{scroll-behavior:auto}
+body{background:var(--bg);color:var(--text);font:16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+
+/* background */
+.bg-grid{position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:64px 64px;mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 30%,transparent 75%);opacity:.5}
+.glow{position:absolute;z-index:-1;border-radius:50%;filter:blur(110px);pointer-events:none}
+.glow.a{width:620px;height:620px;background:rgba(26,79,224,.35);top:-260px;left:50%;transform:translateX(-60%)}
+.glow.b{width:380px;height:380px;background:rgba(25,211,255,.18);top:-80px;left:58%}
+
+/* nav */
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px) saturate(140%);background:rgba(7,8,12,.66);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo img{height:26px;width:auto}
+.links{display:flex;gap:28px;font-size:14px;color:var(--muted)}
+.links a:hover{color:var(--text)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:12px;font-weight:600;font-size:14px;transition:.2s}
+.btn-primary{background:linear-gradient(135deg,var(--blue),var(--blue2));box-shadow:0 8px 30px -8px rgba(47,107,255,.7),inset 0 1px 0 rgba(255,255,255,.2)}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 12px 36px -8px rgba(47,107,255,.9),inset 0 1px 0 rgba(255,255,255,.2)}
+.btn-ghost{border:1px solid var(--line2);background:rgba(255,255,255,.03)}
+.btn-ghost:hover{background:rgba(255,255,255,.07)}
+
+/* hero */
+header.hero{position:relative;padding:120px 0 90px;text-align:center}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 8px;border:1px solid var(--line2);border-radius:99px;font-size:13px;color:var(--muted);background:rgba(255,255,255,.03)}
+.pill b{background:rgba(25,211,255,.12);color:var(--cyan);font-weight:600;padding:2px 8px;border-radius:99px;font-size:12px}
+.hero h1{font-size:clamp(44px,7.4vw,92px);margin:26px auto 22px;max-width:14ch}
+.grad{background:linear-gradient(100deg,#fff 10%,#9fc0ff 45%,var(--cyan) 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:clamp(17px,2vw,20px);color:var(--muted);max-width:620px;margin:0 auto 36px}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin:84px auto 0;max-width:860px;border:1px solid var(--line);border-radius:var(--r);background:rgba(255,255,255,.02)}
+.stats div{padding:22px 10px;border-right:1px solid var(--line)}
+.stats div:last-child{border-right:0}
+.stats strong{display:block;font:600 30px "Space Grotesk";letter-spacing:-.02em}
+.stats span{font-size:13px;color:var(--dim)}
+
+/* sections */
+section{padding:100px 0}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:44px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(34px,4.4vw,52px);margin-top:12px}
+.sec-head p{color:var(--muted);max-width:420px}
+
+/* projects */
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:20px}
+.card{position:relative;grid-column:span 6;border:1px solid var(--line);border-radius:var(--r);background:var(--card);overflow:hidden;display:flex;flex-direction:column;transition:border-color .3s,transform .3s}
+.card:hover{border-color:var(--line2);transform:translateY(-3px)}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:.35s;
+  background:radial-gradient(500px circle at var(--mx,50%) var(--my,0%),rgba(47,107,255,.16),transparent 45%)}
+.card:hover::before{opacity:1}
+.card.feature{grid-column:span 12;flex-direction:row}
+.media{position:relative;aspect-ratio:16/9;overflow:hidden;background:#0a0c12}
+.media img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.card:hover .media img{transform:scale(1.04)}
+.media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(16,19,27,.85))}
+.feature .media{flex:1.35;aspect-ratio:auto;min-height:420px}
+.feature .media::after{background:linear-gradient(90deg,transparent 60%,var(--card))}
+.body{padding:28px;display:flex;flex-direction:column;gap:14px;flex:1}
+.feature .body{flex:1;padding:44px;justify-content:center}
+.title{display:flex;align-items:center;gap:14px}
+.title img{width:52px;height:52px;border-radius:14px;border:1px solid var(--line2);object-fit:cover}
+.title h3{font-size:28px}
+.feature .title h3{font-size:38px}
+.title small{display:block;color:var(--dim);font-size:13px;margin-top:2px}
+.body p{color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:12px;padding:4px 10px;border-radius:99px;border:1px solid var(--line);color:var(--muted);background:rgba(255,255,255,.02)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.badge{position:absolute;top:16px;left:16px;z-index:2;font-size:12px;font-weight:600;padding:5px 11px;border-radius:99px;backdrop-filter:blur(8px);background:rgba(7,8,12,.6);border:1px solid var(--line2)}
+.badge.live{color:#4ade80}.badge.live::before{content:"● "}
+.badge.soon{color:#fbbf24}
+.logo-cover{display:grid;place-items:center;padding:40px;background:radial-gradient(circle at 50% 40%,rgba(47,107,255,.18),transparent 65%),#0b0d14}
+.logo-cover img{width:auto;height:auto;max-height:70%;max-width:80%;object-fit:contain}
+
+/* about */
+.about{display:grid;grid-template-columns:1.1fr 1fr;gap:20px}
+.panel{border:1px solid var(--line);border-radius:var(--r);background:var(--card);padding:36px}
+.panel h3{font-size:24px;margin-bottom:14px}
+.panel p{color:var(--muted)}
+.stack{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.stack div{padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.02);font-size:14px}
+.stack div small{display:block;color:var(--dim);font-size:12px}
+
+/* contact */
+.contact{position:relative;text-align:center;border:1px solid var(--line2);border-radius:28px;padding:80px 24px;overflow:hidden;
+  background:radial-gradient(ellipse 60% 80% at 50% 0%,rgba(26,79,224,.35),transparent 70%),var(--bg2)}
+.contact h2{font-size:clamp(34px,5vw,58px);margin:14px 0 16px}
+.contact p{color:var(--muted);margin-bottom:32px}
+footer{padding:40px 0 50px;color:var(--dim);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a:hover{color:var(--text)}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}*{scroll-behavior:auto}}
+
+@media (max-width:900px){
+  .links{display:none}
+  .card,.card.feature{grid-column:span 12;flex-direction:column}
+  .feature .media{min-height:0;aspect-ratio:16/9;flex:none}
+  .feature .media::after{background:linear-gradient(180deg,transparent 55%,var(--card))}
+  .feature .body{padding:28px}
+  .about{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stats div:nth-child(2){border-right:0}
+  .stats div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  header.hero{padding:80px 0 60px}
+  section{padding:70px 0}
+}
+</style>
 </head>
 <body>
-  <h1>Noreak Digital</h1>
-  <p>We make mobile apps and games for Android and iOS.</p>
+<div class="bg-grid"></div>
 
-  <h2>Apps</h2>
-  <ul>
-    <li>
-      <a href="/backbeatz-web/">Backbeatz</a> –
-      <a href="/backbeatz-web/privacy/">Privacy Policy</a>
-    </li>
-  </ul>
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo" aria-label="Noreak Digital"><img src="assets/noreak-logo.png" alt="Noreak Digital"></a>
+    <div class="links">
+      <a href="#projekti">Projekti</a>
+      <a href="#o-meni">O meni</a>
+      <a href="#kontakt">Kontakt</a>
+    </div>
+    <a href="#kontakt" class="btn btn-ghost">Saradnja →</a>
+  </div>
+</nav>
 
-  <h2>Support</h2>
-  <p>For questions, support or privacy requests, email
-    <a href="mailto:noreak.digital@gmail.com">noreak.digital@gmail.com</a>.</p>
+<header class="hero">
+  <div class="glow a"></div><div class="glow b"></div>
+  <div class="wrap">
+    <span class="pill reveal"><b>Indie studio</b> Mobilne i web igre iz Srbije</span>
+    <h1 class="reveal"><span class="grad">Igre koje se igraju,</span> ne samo instaliraju.</h1>
+    <p class="lead reveal">Noreak Digital pravi kvizove, muzičke izazove i multiplayer igre za Android, iOS i web — od ideje i dizajna do objave u prodavnici.</p>
+    <div class="cta reveal">
+      <a href="#projekti" class="btn btn-primary">Pogledaj projekte ↓</a>
+      <a href="mailto:noreak.digital@gmail.com" class="btn btn-ghost">noreak.digital@gmail.com</a>
+    </div>
+    <div class="stats reveal">
+      <div><strong>4</strong><span>projekta</span></div>
+      <div><strong>3</strong><span>platforme</span></div>
+      <div><strong>2</strong><span>u prodavnicama</span></div>
+      <div><strong>KMP</strong><span>Android + iOS</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="projekti">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="eyebrow">Portfolio</span><h2>Izabrani projekti</h2></div>
+      <p>Svaka igra je napravljena od nule — gameplay, backend, monetizacija i objava.</p>
+    </div>
+
+    <div class="grid">
+      <!-- Znalica -->
+      <article class="card feature reveal">
+        <a class="media" href="https://znalica.rs/" target="_blank" rel="noopener">
+          <span class="badge live">Na Google Play i App Store</span>
+          <img src="assets/znalica-cover.jpg" alt="Znalica — kviz igra">
+        </a>
+        <div class="body">
+          <div class="title"><img src="assets/znalica-icon.jpg" alt=""><div><h3>Znalica</h3><small>Kviz znanja · Android & iOS</small></div></div>
+          <p>Kviz igra na srpskom sa solo režimom, dnevnim izazovima i online PvP duelima. Pitanja po kategorijama, pomoći, rang liste, novčići i statistika igrača.</p>
+          <div class="tags"><span>Kotlin Multiplatform</span><span>Compose</span><span>Firebase</span><span>PvP</span><span>AdMob</span></div>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://znalica.rs/" target="_blank" rel="noopener">znalica.rs ↗</a>
+            <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=com.noreak.znalica" target="_blank" rel="noopener">Google Play</a>
+            <a class="btn btn-ghost" href="https://apps.apple.com/rs/app/znalica-kviz/id6773793526" target="_blank" rel="noopener">App Store</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Backbeatz -->
+      <article class="card reveal">
+        <a class="media logo-cover" href="/backbeatz-web/" style="background:radial-gradient(circle at 50% 45%,rgba(168,85,247,.28),transparent 60%),#0b0d14">
+          <span class="badge live">Mobilna aplikacija</span>
+          <img src="assets/backbeatz-icon.png" alt="Backbeatz" style="max-height:62%;border-radius:28px;box-shadow:0 20px 60px -10px rgba(168,85,247,.5)">
+        </a>
+        <div class="body">
+          <div class="title"><img src="assets/backbeatz-icon.png" alt=""><div><h3>Backbeatz</h3><small>Muzički izazov · Android & iOS</small></div></div>
+          <p>Čuješ frazu unazad, pa je ponoviš tako da se poklopi sa originalom. Bodovanje prati melodiju, uz dnevni izazov, nizove i izvoz videa.</p>
+          <div class="tags"><span>Audio DSP</span><span>Pitch matching</span><span>Compose MP</span><span>Play Billing</span></div>
+          <div class="actions"><a class="btn btn-primary" href="/backbeatz-web/">Saznaj više →</a></div>
+        </div>
+      </article>
+
+      <!-- GeoZi -->
+      <article class="card reveal">
+        <a class="media" href="https://nenadgt.github.io/geozi-explorer/" target="_blank" rel="noopener">
+          <span class="badge live">Igraj u pregledaču</span>
+          <img src="assets/geozi-cover.webp" alt="GeoZi — ilustracija Alpa">
+        </a>
+        <div class="body">
+          <div class="title"><img src="assets/geozi-icon.webp" alt=""><div><h3>GeoZi</h3><small>Geografske ekspedicije · Web</small></div></div>
+          <p>Od Alpa do Amazona, pitanje po pitanje. Pronađi državu na karti, pogodi reku po tragovima i upiši otkrića u svoj dnevnik.</p>
+          <div class="tags"><span>React</span><span>TypeScript</span><span>Vite</span><span>Capacitor</span></div>
+          <div class="actions"><a class="btn btn-primary" href="https://nenadgt.github.io/geozi-explorer/" target="_blank" rel="noopener">Igraj GeoZi ↗</a></div>
+        </div>
+      </article>
+
+      <!-- Pool Strike -->
+      <article class="card feature reveal">
+        <div class="media">
+          <span class="badge soon">Uskoro</span>
+          <img src="assets/poolstrike-cover.jpg" alt="Pool Strike — neonski bilijar salon">
+        </div>
+        <div class="body">
+          <img src="assets/poolstrike-logo.png" alt="Pool Strike: 8 Ball PvP" style="max-width:300px;margin:-10px 0 4px -6px">
+          <p>Online 8-ball bilijar sa sopstvenom fizikom stola i multiplayer mečevima u realnom vremenu. Brz, neonski i napravljen za PvP.</p>
+          <div class="tags"><span>Custom fizika</span><span>Cloudflare Workers</span><span>D1</span><span>Online PvP</span></div>
+          <div class="actions"><a class="btn btn-ghost" href="#kontakt">Javi mi kad izađe</a></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="o-meni">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><span class="eyebrow">O meni</span><h2>Jedan developer, ceo proizvod.</h2></div></div>
+    <div class="about">
+      <div class="panel reveal">
+        <h3>Noreak Digital</h3>
+        <p>Iza Noreak Digital stoji Nenad — developer koji pravi igre od prve skice do objave. Pišem zajednički kod za Android i iOS, gradim backend i real-time multiplayer, i brinem o svemu između: dizajnu, analitici, monetizaciji i podršci igračima.</p>
+        <p style="margin-top:14px">Cilj je uvek isti: igra koja je brza, lepa i zbog koje se igrači vraćaju sutra.</p>
+      </div>
+      <div class="panel reveal">
+        <h3>Alati</h3>
+        <div class="stack">
+          <div>Kotlin Multiplatform<small>Android + iOS</small></div>
+          <div>Compose Multiplatform<small>Zajednički UI</small></div>
+          <div>Firebase<small>Auth, Firestore, Functions</small></div>
+          <div>Cloudflare<small>Workers, D1</small></div>
+          <div>React + TypeScript<small>Web igre</small></div>
+          <div>AdMob & Billing<small>Monetizacija</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="kontakt">
+  <div class="wrap">
+    <div class="contact reveal">
+      <span class="eyebrow">Kontakt</span>
+      <h2>Imaš ideju za igru?</h2>
+      <p>Za saradnju, pitanja ili podršku — piši mi.</p>
+      <a href="mailto:noreak.digital@gmail.com" class="btn btn-primary" style="padding:15px 26px;font-size:15px">noreak.digital@gmail.com</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="y">2026</span> Noreak Digital</span>
+    <span><a href="/backbeatz-web/privacy/">Backbeatz privatnost</a> · <a href="https://znalica.rs/politika-privatnosti.html" target="_blank" rel="noopener">Znalica privatnost</a></span>
+  </div>
+</footer>
+
+<script>
+document.getElementById('y').textContent=new Date().getFullYear();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)});
+document.querySelectorAll('.card').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}));
+</script>
 </body>
 </html>
