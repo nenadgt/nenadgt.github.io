@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Noreak Digital — Games & Apps</title>
-<meta name="description" content="Noreak Digital builds mobile and web games: Znalica, Backbeatz, GeoZi and Pool Strike.">
-<meta property="og:title" content="Noreak Digital — Games & Apps">
-<meta property="og:description" content="Mobile and web games: Znalica, Backbeatz, GeoZi and Pool Strike.">
-<meta property="og:image" content="https://nenadgt.github.io/assets/znalica-cover.jpg">
+<title>Nenad Dimitrijević | Senior Android &amp; Kotlin Multiplatform Engineer</title>
+<meta name="description" content="Senior Android engineer building mobile products since 2016. Kotlin, Jetpack Compose and Kotlin Multiplatform, with apps live on Google Play and the App Store.">
+<meta property="og:title" content="Nenad Dimitrijević | Senior Android &amp; Kotlin Multiplatform Engineer">
+<meta property="og:description" content="Senior Android engineer building mobile products since 2016. Kotlin, Jetpack Compose and Kotlin Multiplatform, with apps live on Google Play and the App Store.">
+<meta property="og:image" content="https://nenadgt.github.io/assets/woolzi-cover.jpg">
 <meta name="theme-color" content="#07080c">
-<link rel="icon" href="assets/znalica-icon.jpg">
+<link rel="icon" href="assets/woolzi-icon.jpg">
 <link rel="alternate" hreflang="en" href="https://nenadgt.github.io/">
 <link rel="alternate" hreflang="sr" href="https://nenadgt.github.io/sr/">
 <link rel="alternate" hreflang="x-default" href="https://nenadgt.github.io/">
@@ -24,7 +24,7 @@
   --r:20px; --maxw:1180px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}html.noanim{scroll-behavior:auto}
+html{scroll-behavior:smooth;overflow-x:clip}html.noanim{scroll-behavior:auto}
 body{background:var(--bg);color:var(--text);font:16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
@@ -58,10 +58,10 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .lang:hover{color:var(--text);background:rgba(255,255,255,.07)}
 @media (max-width:520px){.nav-right .btn-ghost{display:none}}
 /* hero */
-header.hero{position:relative;padding:120px 0 90px;text-align:center}
+header.hero{position:relative;overflow-x:clip;padding:120px 0 90px;text-align:center}
 .pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 8px;border:1px solid var(--line2);border-radius:99px;font-size:13px;color:var(--muted);background:rgba(255,255,255,.03)}
 .pill b{background:rgba(25,211,255,.12);color:var(--cyan);font-weight:600;padding:2px 8px;border-radius:99px;font-size:12px}
-.hero h1{font-size:clamp(44px,7.4vw,92px);margin:26px auto 22px;max-width:14ch}
+.hero h1{font-size:clamp(38px,6.4vw,80px);margin:26px auto 22px;max-width:15ch}
 .grad{background:linear-gradient(100deg,#fff 10%,#9fc0ff 45%,var(--cyan) 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p.lead{font-size:clamp(17px,2vw,20px);color:var(--muted);max-width:620px;margin:0 auto 36px}
 .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
@@ -152,6 +152,20 @@ footer a:hover{color:var(--text)}
   header.hero{padding:80px 0 60px}
   section{padding:70px 0}
 }
+
+/* experience */
+.points{display:grid;gap:8px;list-style:none;color:var(--muted)}
+.points li{padding-left:18px;position:relative}
+.points li::before{content:"";position:absolute;left:0;top:.7em;width:8px;height:1px;background:var(--cyan)}
+.jobs{border-top:1px solid var(--line)}
+.job{display:grid;grid-template-columns:190px 1fr;gap:8px 32px;padding:26px 0;border-bottom:1px solid var(--line)}
+.job time{color:var(--dim);font-size:14px;padding-top:4px}
+.job h3{font-size:21px}
+.job small{display:block;color:var(--cyan);font-size:14px;margin:4px 0 8px}
+.job p{color:var(--muted);max-width:72ch}
+.note{color:var(--dim);font-size:14px;margin-top:24px}
+.note a{color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+@media (max-width:700px){.job{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -161,13 +175,11 @@ footer a:hover{color:var(--text)}
   <div class="wrap">
     <a href="#" class="logo" aria-label="Noreak Digital"><img src="assets/noreak-logo.png" alt="Noreak Digital"></a>
     <div class="links">
-      <a href="#projects">Projects</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
+      <a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#contact">Contact</a>
     </div>
     <div class="nav-right">
       <a class="lang" href="/sr/" hreflang="sr" title="Srpski">🌐 SR</a>
-      <a href="#contact" class="btn btn-ghost">Work with me →</a>
+      <a href="#contact" class="btn btn-ghost">Contact me →</a>
     </div>
   </div>
 </nav>
@@ -175,116 +187,102 @@ footer a:hover{color:var(--text)}
 <header class="hero">
   <div class="glow a"></div><div class="glow b"></div>
   <div class="wrap">
-    <span class="pill reveal"><b>Indie studio</b> Mobile & web games from Serbia</span>
-    <h1 class="reveal"><span class="grad">Games people play,</span> not just install.</h1>
-    <p class="lead reveal">Noreak Digital makes trivia games, music challenges and multiplayer games for Android, iOS and the web — from first idea and design to store launch.</p>
+    <span class="pill reveal"><b>Open to remote work</b> Serbia · CET</span>
+    <h1 class="reveal"><span class="grad">Senior Android</span> &amp; Kotlin Multiplatform engineer.</h1>
+    <p class="lead reveal">I’m Nenad Dimitrijević. I have been building mobile products since 2016, from banking and streaming apps to my own games on Google Play and the App Store.</p>
     <div class="cta reveal">
       <a href="#projects" class="btn btn-primary">See the projects ↓</a>
-      <a href="mailto:noreak.digital@gmail.com" class="btn btn-ghost">noreak.digital@gmail.com</a>
+      <a href="https://www.linkedin.com/in/nenad-dimitrijevi%C4%87-a7b621110" class="btn btn-ghost" target="_blank" rel="noopener">LinkedIn ↗</a>
     </div>
     <div class="stats reveal">
-      <div><strong>4</strong><span>projects</span></div>
-      <div><strong>3</strong><span>platforms</span></div>
-      <div><strong>2</strong><span>on app stores</span></div>
-      <div><strong>KMP</strong><span>Android + iOS</span></div>
+      <div><strong>2016</strong><span>building Android since</span></div><div><strong>83%</strong><span>code shared in Woolzi</span></div><div><strong>14</strong><span>games ported to Android</span></div><div><strong>5</strong><span>developers led</span></div>
     </div>
   </div>
 </header>
 
 <section id="projects">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <div><span class="eyebrow">Portfolio</span><h2>Selected work</h2></div>
-      <p>Every game built from scratch — gameplay, backend, monetization and launch.</p>
-    </div>
-
+    <div class="sec-head reveal"><div><h2>Selected work</h2></div><p>My own products. I handle the code, the release and everything after it.</p></div>
     <div class="grid">
-      <!-- Znalica -->
       <article class="card feature reveal">
-        <a class="media" href="https://znalica.rs/" target="_blank" rel="noopener">
-          <span class="badge live">On Google Play & App Store</span>
-          <img src="assets/znalica-cover.jpg" alt="Znalica — trivia game">
-        </a>
+        <a class="media" href="https://znalica.rs/" target="_blank" rel="noopener"><span class="badge live">On Google Play & App Store</span><img src="assets/woolzi-cover.jpg" alt="Woolzi"></a>
         <div class="body">
-          <div class="title"><img src="assets/znalica-icon.jpg" alt=""><div><h3>Znalica</h3><small>Trivia quiz · Android & iOS</small></div></div>
-          <p>A Serbian-language trivia game with solo play, daily challenges and online PvP duels. Category questions, hints, leaderboards, coins and player stats.</p>
-          <div class="tags"><span>Kotlin Multiplatform</span><span>Compose</span><span>Firebase</span><span>PvP</span><span>AdMob</span></div>
+          <div class="title"><img src="assets/woolzi-icon.jpg" alt=""><div><h3>Woolzi</h3><small>Trivia quiz · Android & iOS · Znalica in Serbian</small></div></div>
+          <p>A trivia and word game in English and Serbian, built from one Kotlin codebase.</p>
+          <ul class="points"><li>About 83% of the code shared between Android and iOS</li><li>Live 1v1 duels, challenges to finish later and tournaments on Firebase</li><li>Sign in with Apple, push notifications, in-app purchases and ads</li></ul>
+          <div class="tags"><span>Kotlin Multiplatform</span><span>Compose Multiplatform</span><span>Firebase</span></div>
           <div class="actions">
-            <a class="btn btn-primary" href="https://znalica.rs/" target="_blank" rel="noopener">znalica.rs ↗</a>
-            <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=com.noreak.znalica" target="_blank" rel="noopener">Google Play</a>
-            <a class="btn btn-ghost" href="https://apps.apple.com/rs/app/znalica-kviz/id6773793526" target="_blank" rel="noopener">App Store</a>
+            <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.noreak.znalica" target="_blank" rel="noopener">Google Play</a>
+            <a class="btn btn-ghost" href="https://apps.apple.com/app/id6773793526" target="_blank" rel="noopener">App Store</a>
+            <a class="btn btn-ghost" href="https://znalica.rs/" target="_blank" rel="noopener">Website ↗</a>
           </div>
         </div>
       </article>
 
-      <!-- Backbeatz -->
       <article class="card reveal">
-        <a class="media logo-cover" href="/backbeatz-web/" style="background:radial-gradient(circle at 50% 45%,rgba(168,85,247,.28),transparent 60%),#0b0d14">
-          <span class="badge live">Mobile app</span>
-          <img src="assets/backbeatz-icon.png" alt="Backbeatz" style="max-height:62%;border-radius:28px;box-shadow:0 20px 60px -10px rgba(168,85,247,.5)">
-        </a>
+        <a class="media logo-cover" href="https://play.google.com/store/apps/details?id=com.noreak.backbeatz" target="_blank" rel="noopener" style="background:radial-gradient(circle at 50% 45%,rgba(168,85,247,.28),transparent 60%),#0b0d14"><span class="badge live">On Google Play</span><img src="assets/backbeatz-icon.png" alt="Backbeatz" style="max-height:62%;border-radius:28px"></a>
         <div class="body">
-          <div class="title"><img src="assets/backbeatz-icon.png" alt=""><div><h3>Backbeatz</h3><small>Music challenge · Android & iOS</small></div></div>
-          <p>Hear a phrase played backwards, then say it back so the reverse matches the original. Scoring follows the melody, with daily challenges, streaks and video export.</p>
-          <div class="tags"><span>Audio DSP</span><span>Pitch matching</span><span>Compose MP</span><span>Play Billing</span></div>
-          <div class="actions"><a class="btn btn-primary" href="/backbeatz-web/">Learn more →</a></div>
+          <div class="title"><img src="assets/backbeatz-icon.png" alt=""><div><h3>Backbeatz</h3><small>Voice challenge · Android</small></div></div>
+          <p>Hear a phrase played backwards, then record your best copy. Scoring follows the melody of your voice, with a daily challenge, streaks and video export.</p>
+          <div class="tags"><span>Audio DSP</span><span>Pitch matching</span><span>Compose Multiplatform</span><span>Play Billing</span></div>
+          <div class="actions"><a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.noreak.backbeatz" target="_blank" rel="noopener">Google Play</a><a class="btn btn-ghost" href="/backbeatz-web/">More about it</a></div>
         </div>
       </article>
 
-      <!-- GeoZi -->
       <article class="card reveal">
-        <a class="media" href="https://nenadgt.github.io/geozi-explorer/" target="_blank" rel="noopener">
-          <span class="badge live">Play in browser</span>
-          <img src="assets/geozi-cover.webp" alt="GeoZi — illustration of the Alps">
-        </a>
+        <div class="media"><span class="badge soon">In development</span><img src="assets/crosspoint-cover.jpg" alt="Crosspoint"></div>
         <div class="body">
-          <div class="title"><img src="assets/geozi-icon.webp" alt=""><div><h3>GeoZi</h3><small>Geography expeditions · Web</small></div></div>
-          <p>From the Alps to the Amazon, one question at a time. Find countries on the map, guess rivers from clues and log discoveries in your journal.</p>
+          <div class="title"><img src="assets/crosspoint-icon.png" alt=""><div><h3>Crosspoint</h3><small>Crosswords · Android & iOS</small></div></div>
+          <p>A crossword game with 50 puzzles in English and 50 in Serbian, ordered from easy to hard. Progress stays on the device and the game collects no personal data.</p>
+          <div class="tags"><span>JavaScript</span><span>Capacitor</span><span>Android</span><span>iOS</span></div>
+          <div class="actions"><a class="btn btn-ghost" href="mailto:noreak.digital@gmail.com?subject=Crosspoint">Ask for a demo</a></div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="media"><span class="badge soon">In development</span><img src="assets/geozi-cover.webp" alt="GeoZi"></div>
+        <div class="body">
+          <div class="title"><img src="assets/geozi-icon.webp" alt=""><div><h3>GeoZi</h3><small>Geography expeditions · Web & mobile</small></div></div>
+          <p>Find countries on the map, guess rivers from clues and log discoveries in your journal.</p>
           <div class="tags"><span>React</span><span>TypeScript</span><span>Vite</span><span>Capacitor</span></div>
-          <div class="actions"><a class="btn btn-primary" href="https://nenadgt.github.io/geozi-explorer/" target="_blank" rel="noopener">Play GeoZi ↗</a></div>
+          <div class="actions"><a class="btn btn-ghost" href="mailto:noreak.digital@gmail.com?subject=GeoZi">Ask for a demo</a></div>
         </div>
       </article>
 
-      <!-- Pool Strike -->
-      <article class="card feature reveal">
-        <div class="media">
-          <span class="badge soon">Coming soon</span>
-          <img src="assets/poolstrike-cover.jpg" alt="Pool Strike — neon billiards lounge">
-        </div>
+      <article class="card reveal">
+        <div class="media"><span class="badge soon">Coming soon</span><img src="assets/poolstrike-cover.jpg" alt="Pool Strike"></div>
         <div class="body">
-          <img src="assets/poolstrike-logo.png" alt="Pool Strike: 8 Ball PvP" style="max-width:300px;margin:-10px 0 4px -6px">
-          <p>Online 8-ball pool with custom table physics and real-time multiplayer matches. Fast, neon-lit and built for PvP.</p>
-          <div class="tags"><span>Custom physics</span><span>Cloudflare Workers</span><span>D1</span><span>Online PvP</span></div>
-          <div class="actions"><a class="btn btn-ghost" href="#contact">Notify me at launch</a></div>
+          <div class="title"><img src="assets/poolstrike-logo.png" alt="" style="object-fit:contain"><div><h3>Pool Strike</h3><small>8-ball pool · Web & Android</small></div></div>
+          <p>8-ball pool with custom table physics, computer opponents and online matches between two players.</p>
+          <div class="tags"><span>Custom physics</span><span>Cloudflare Workers</span><span>D1</span></div>
+          <div class="actions"><a class="btn btn-ghost" href="mailto:noreak.digital@gmail.com?subject=Pool%20Strike">Ask for a demo</a></div>
         </div>
       </article>
     </div>
+    <p class="note">Also on Google Play: <a href="https://play.google.com/store/apps/details?id=com.noreak.brzipopis" target="_blank" rel="noopener">Brzi Popis</a>, a small Serbian app for monthly stock lists.</p>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><h2>Where I’ve worked</h2></div><p>Product teams, client work and game studios.</p></div>
+    <div class="jobs">
+      <article class="job"><time>Jan 2026 – present</time><div><h3>Noreak Digital</h3><small>Senior Mobile Engineer, self-employed</small><p>Designed, built and released Woolzi on Android and iOS with Kotlin Multiplatform and Compose Multiplatform.</p></div></article><article class="job"><time>May 2024 – Dec 2025</time><div><h3>Random Salad Games</h3><small>Android Game Developer</small><p>Ported 14 Windows games to Android, improved performance and touch controls, and managed purchases, ads and Google Play releases.</p></div></article><article class="job"><time>Jul 2023 – Feb 2024</time><div><h3>Roller Gaming</h3><small>Senior Android Developer</small><p>Designed the architecture of a new Android app and delivered its first features, with automated tests, analytics and Sonar checks.</p></div></article><article class="job"><time>Dec 2021 – Jan 2023</time><div><h3>Appsfactory</h3><small>Senior Android Developer</small><p>Built radio, entertainment and e-commerce apps, including Google Pay and media streaming.</p></div></article><article class="job"><time>Jan 2021 – Nov 2021</time><div><h3>Ates Soft</h3><small>Android Developer</small><p>Built banking features for a Singaporean bank, with GraphQL and automated integration tests.</p></div></article><article class="job"><time>Mar 2020 – Dec 2020</time><div><h3>5M ICT</h3><small>Android Developer</small><p>Built ProNote, an education app with drawing on large 4K displays.</p></div></article><article class="job"><time>Oct 2016 – Feb 2020</time><div><h3>Webelinx Games</h3><small>Android Developer, then Team Lead</small><p>Led five Android developers from 2019: code reviews, architecture decisions and mentoring.</p></div></article>
+    </div>
+    <p class="note">Bachelor’s degree in Computer Science and Informatics, Faculty of Electronic Engineering, University of Niš. Serbian native, English advanced.</p>
   </div>
 </section>
 
 <section id="about">
   <div class="wrap">
-    <div class="sec-head reveal"><div><span class="eyebrow">About</span><h2>One developer, the whole product.</h2></div></div>
+    <div class="sec-head reveal"><div><h2>One engineer, the whole product.</h2></div></div>
     <div class="about">
       <div class="panel reveal">
-        <div class="me">
-          <div class="avatar"><img src="assets/nenad.jpg" alt="Nenad"></div>
-          <div><h3>Nenad</h3><small>Founder · Noreak Digital</small></div>
-        </div>
-        <p>Noreak Digital is Nenad — a developer who takes games from first sketch to launch. I write shared code for Android and iOS, build backends and real-time multiplayer, and handle everything in between: design, analytics, monetization and player support.</p>
-        <p style="margin-top:14px">The goal is always the same: a game that is fast, polished and worth coming back to tomorrow.</p>
+        <div class="me"><div class="avatar"><img src="assets/nenad.jpg" alt="Nenad Dimitrijević"></div><div><h3>Nenad Dimitrijević</h3><small>Senior Android Engineer · Founder, Noreak Digital</small></div></div>
+        <p>I work across the full life of a mobile product: architecture, interface, backend integration, testing, store release and support.</p>
+        <p style="margin-top:14px">Noreak Digital is my own studio. It is where I ship my games and test ideas with real players. I am available for remote roles as a contractor (B2B) or through an employer of record.</p>
       </div>
-      <div class="panel reveal">
-        <h3>Toolkit</h3>
-        <div class="stack">
-          <div>Kotlin Multiplatform<small>Android + iOS</small></div>
-          <div>Compose Multiplatform<small>Shared UI</small></div>
-          <div>Firebase<small>Auth, Firestore, Functions</small></div>
-          <div>Cloudflare<small>Workers, D1</small></div>
-          <div>React + TypeScript<small>Web games</small></div>
-          <div>AdMob & Billing<small>Monetization</small></div>
-        </div>
-      </div>
+      <div class="panel reveal"><h3>Skills</h3><div class="stack"><div>Android<small>Kotlin, Java, Jetpack Compose</small></div><div>Multiplatform<small>KMP, Compose Multiplatform, Swift interop</small></div><div>Architecture<small>Clean, MVVM, MVI, Coroutines, Flow</small></div><div>Dependency injection<small>Hilt, Dagger, Koin</small></div><div>Data & APIs<small>REST, GraphQL, Room, Firebase</small></div><div>Testing & release<small>Unit, UI, GitLab CI/CD, both stores</small></div></div></div>
     </div>
   </div>
 </section>
@@ -292,19 +290,15 @@ footer a:hover{color:var(--text)}
 <section id="contact">
   <div class="wrap">
     <div class="contact reveal">
-      <span class="eyebrow">Contact</span>
-      <h2>Have a game idea?</h2>
-      <p>For collaboration, questions or support — drop me a line.</p>
-      <a href="mailto:noreak.digital@gmail.com" class="btn btn-primary" style="padding:15px 26px;font-size:15px">noreak.digital@gmail.com</a>
+      <h2>Hiring for Android or KMP?</h2>
+      <p>Send me the role and I’ll reply with my CV. For game support or collaboration, use the same address.</p>
+      <div class="cta"><a href="mailto:noreak.digital@gmail.com" class="btn btn-primary">noreak.digital@gmail.com</a><a href="https://www.linkedin.com/in/nenad-dimitrijevi%C4%87-a7b621110" class="btn btn-ghost" target="_blank" rel="noopener">LinkedIn ↗</a></div>
     </div>
   </div>
 </section>
 
 <footer>
-  <div class="wrap">
-    <span>© <span id="y">2026</span> Noreak Digital</span>
-    <span><a href="/backbeatz-web/privacy/">Backbeatz privacy</a> · <a href="https://znalica.rs/privacy-policy.html" target="_blank" rel="noopener">Znalica privacy</a></span>
-  </div>
+  <div class="wrap"><span>© <span id="y">2026</span> Noreak Digital</span><span><a href="/backbeatz-web/privacy/">Backbeatz privacy</a> · <a href="https://znalica.rs/privacy-policy.html" target="_blank" rel="noopener">Woolzi privacy</a> · <a href="/presek-privacy/">Crosspoint privacy</a></span></div>
 </footer>
 
 <script>
