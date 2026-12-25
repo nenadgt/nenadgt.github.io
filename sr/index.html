@@ -58,18 +58,13 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .lang:hover{color:var(--text);background:rgba(255,255,255,.07)}
 @media (max-width:520px){.nav-right .btn-ghost{display:none}}
 /* hero */
-header.hero{position:relative;overflow-x:clip;padding:120px 0 90px;text-align:center}
+header.hero{position:relative;overflow-x:clip;padding:36px 0 28px}
 .pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 8px;border:1px solid var(--line2);border-radius:99px;font-size:13px;color:var(--muted);background:rgba(255,255,255,.03)}
 .pill b{background:rgba(25,211,255,.12);color:var(--cyan);font-weight:600;padding:2px 8px;border-radius:99px;font-size:12px}
-.hero h1{font-size:clamp(38px,6.4vw,80px);margin:26px auto 22px;max-width:15ch}
+.hero h1{font-size:clamp(26px,3.4vw,40px);margin:14px 0 8px}
 .grad{background:linear-gradient(100deg,#fff 10%,#9fc0ff 45%,var(--cyan) 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p.lead{font-size:clamp(17px,2vw,20px);color:var(--muted);max-width:620px;margin:0 auto 36px}
+.hero p.lead{color:var(--muted);max-width:78ch}
 .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);margin:84px auto 0;max-width:860px;border:1px solid var(--line);border-radius:var(--r);background:rgba(255,255,255,.02)}
-.stats div{padding:22px 10px;border-right:1px solid var(--line)}
-.stats div:last-child{border-right:0}
-.stats strong{display:block;font:600 30px "Space Grotesk";letter-spacing:-.02em}
-.stats span{font-size:13px;color:var(--dim)}
 
 /* sections */
 section{padding:100px 0}
@@ -91,7 +86,7 @@ section{padding:100px 0}
 .card:hover .media img{transform:scale(1.04)}
 .media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(16,19,27,.85))}
 .feature .media{flex:1.35;aspect-ratio:auto;min-height:420px}
-.feature .media::after{background:linear-gradient(90deg,transparent 60%,var(--card))}
+.feature .media::after{background:linear-gradient(90deg,transparent 80%,var(--card))}
 .body{padding:28px;display:flex;flex-direction:column;gap:14px;flex:1}
 .feature .body{flex:1;padding:44px;justify-content:center}
 .title{display:flex;align-items:center;gap:14px}
@@ -143,15 +138,17 @@ footer a:hover{color:var(--text)}
   .links{display:none}
   .card,.card.feature{grid-column:span 12;flex-direction:column}
   .feature .media{min-height:0;aspect-ratio:16/9;flex:none}
-  .feature .media::after{background:linear-gradient(180deg,transparent 55%,var(--card))}
+  .feature .media::after{background:linear-gradient(180deg,transparent 88%,var(--card))}
   .feature .body{padding:28px}
   .about{grid-template-columns:1fr}
-  .stats{grid-template-columns:repeat(2,1fr)}
-  .stats div:nth-child(2){border-right:0}
-  .stats div:nth-child(-n+2){border-bottom:1px solid var(--line)}
-  header.hero{padding:80px 0 60px}
+  header.hero{padding:24px 0 20px}
   section{padding:70px 0}
 }
+#projekti{padding-top:20px}
+#projekti .sec-head{margin-bottom:24px}
+
+.media picture{display:contents}
+@media (max-width:600px){.feature .media{aspect-ratio:4/3}}
 
 /* experience */
 .points{display:grid;gap:8px;list-style:none;color:var(--muted)}
@@ -190,13 +187,6 @@ footer a:hover{color:var(--text)}
     <span class="pill reveal"><b>Otvoren za rad na daljinu</b> Srbija · CET</span>
     <h1 class="reveal"><span class="grad">Senior Android</span> i Kotlin Multiplatform inženjer.</h1>
     <p class="lead reveal">Ja sam Nenad Dimitrijević. Mobilne proizvode pravim od 2016, od bankarskih i striming aplikacija do sopstvenih igara na Google Play-u i App Store-u.</p>
-    <div class="cta reveal">
-      <a href="#projekti" class="btn btn-primary">Pogledaj projekte ↓</a>
-      <a href="https://www.linkedin.com/in/nenad-dimitrijevi%C4%87-a7b621110" class="btn btn-ghost" target="_blank" rel="noopener">LinkedIn ↗</a>
-    </div>
-    <div class="stats reveal">
-      <div><strong>2016</strong><span>Android razvijam od</span></div><div><strong>83%</strong><span>zajedničkog koda u Znalici</span></div><div><strong>14</strong><span>igara prebačenih na Android</span></div><div><strong>5</strong><span>developera u timu koji sam vodio</span></div>
-    </div>
   </div>
 </header>
 
@@ -205,7 +195,7 @@ footer a:hover{color:var(--text)}
     <div class="sec-head reveal"><div><h2>Izabrani projekti</h2></div><p>Moji proizvodi. Radim kod, objavu i sve što dolazi posle nje.</p></div>
     <div class="grid">
       <article class="card feature reveal">
-        <a class="media" href="https://znalica.rs/" target="_blank" rel="noopener"><span class="badge live">Na Google Play i App Store</span><img src="../assets/znalica-cover.jpg" alt="Znalica"></a>
+        <a class="media" href="https://znalica.rs/" target="_blank" rel="noopener"><span class="badge live">Na Google Play i App Store</span><picture><source media="(max-width:600px)" srcset="../assets/znalica-cover-mobile.jpg"><img src="../assets/znalica-cover.jpg" alt="Znalica"></picture></a>
         <div class="body">
           <div class="title"><img src="../assets/znalica-icon.jpg" alt=""><div><h3>Znalica</h3><small>Kviz znanja · Android i iOS · Woolzi na engleskom</small></div></div>
           <p>Kviz i igra reči na srpskom i engleskom, iz jedne Kotlin osnove.</p>
