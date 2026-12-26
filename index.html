@@ -43,8 +43,8 @@ h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line
 nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px) saturate(140%);background:rgba(7,8,12,.66);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
 .logo{display:flex;align-items:center}
-.logo img{height:30px;width:auto;filter:brightness(1.55) saturate(1.15) drop-shadow(0 0 14px rgba(47,107,255,.45));transition:filter .25s}
-.logo:hover img{filter:brightness(1.75) saturate(1.2) drop-shadow(0 0 18px rgba(25,211,255,.5))}
+.logo img{height:32px;width:auto;transition:filter .25s}
+.logo:hover img{filter:brightness(1.12)}
 .links{display:flex;gap:28px;font-size:14px;color:var(--muted)}
 .links a:hover{color:var(--text)}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:12px;font-weight:600;font-size:14px;transition:.2s}
@@ -134,7 +134,7 @@ footer a:hover{color:var(--text)}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}*{scroll-behavior:auto}}
 
 @media (max-width:900px){
-  .logo img{height:24px}
+  .logo img{height:26px}
   .links{display:none}
   .card,.card.feature{grid-column:span 12;flex-direction:column}
   .feature .media{min-height:0;aspect-ratio:16/9;flex:none}
@@ -169,7 +169,7 @@ footer a:hover{color:var(--text)}
 
 <nav>
   <div class="wrap">
-    <a href="#" class="logo" aria-label="Noreak Digital"><img src="assets/noreak-logo.png" alt="Noreak Digital"></a>
+    <a href="#" class="logo" aria-label="Noreak Digital"><img src="assets/noreak-logo.svg" width="197" height="32" alt="Noreak Digital"></a>
     <div class="links">
       <a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#contact">Contact</a>
     </div>
